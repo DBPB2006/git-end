@@ -1,41 +1,70 @@
-pipeline{
+
+pipeline {
     agent any
-    environment{
-        USER_NAME="DBPB2006"
+
+    environment {
+        USER_NAME = "DBPB2006"
     }
-    stages{
-        stage('cloning'){
-           steps{
-             checkout scm
-           }
+
+    stages {
+
+        stage('cloning') {
+            steps {
+                checkout scm
+            }
         }
-        stage('pooling'){
+
+        stage('pooling') {
             steps {
                 sh "cat aaa.html"
             }
         }
-        stage('scanning'){
+
+        stage('scanning') {
             steps {
-                script{
-                    def shk= tool 'sonarqube'
-                        withSonarQubeEnv('SonarQube'){
-                             sh """${shk}/bin/sonar-scanner \
-                                        -Dsonar.projectKey=git-trial \
-                                         -Dsonar.projectName="git trial" \
-                                            -Dsonar.sources=. """
-                        }
+                script {
+                    def shk = tool 'sonarqube'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${shk}/bin/sonar-scanner \
+                            -Dsonar.projectKey=git-trial \
+                            -Dsonar.projectName="git trial" \
+                            -Dsonar.sources=.
+                        """
+                    }
                 }
             }
         }
-        stage('end'){
+
+        stage('docker build') {
             steps {
-                echo "done"
+                sh "docker build -t ht:latest ."
             }
         }
-        stage('endd'){
-            steps{
-                echo """final done
-                ddfffffdf"""
+
+        stage('docker and trivy') {
+            steps {
+                sh """
+                    trivy image \
+                    --exit-code 1 \
+                    --severity HIGH,CRITICAL \
+                    --format json \
+                    --output rep.json \
+                    ht:latest
+                """
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'rep.json',
+                                     allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('end') {
+            steps {
+                echo "done"
             }
         }
     }
