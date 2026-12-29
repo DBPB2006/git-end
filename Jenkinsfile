@@ -19,5 +19,11 @@ pipeline{
                 echo "done"
             }
         }
+        stage('endd'){
+            steps{
+                echo """final done
+                ddfffffdf"""
+            }
+        }
     }
 }
