@@ -46,7 +46,7 @@ pipeline {
         stage('docker and trivy') {
             steps {
                 sh """
-                    opt/homebrew/bin/trivy image \
+                    /opt/homebrew/bin/trivy image \
                     --exit-code 1 \
                     --severity HIGH,CRITICAL \
                     --format json \
