@@ -1,9 +1,9 @@
 pipeline{
-    agents any
-    Environment{
+    agent any
+    environment{
         USER_NAME="DBPB2006"
     }
-    Stages{
+    stages{
         stage('cloning'){
            steps{
              sh "git clone https://github.com/${USER_NAME}/git-end.git"
