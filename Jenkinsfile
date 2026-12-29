@@ -6,7 +6,7 @@ pipeline{
     stages{
         stage('cloning'){
            steps{
-             sh "git clone https://github.com/${USER_NAME}/git-end.git"
+             checkout scm
            }
         }
         stage('pooling'){
