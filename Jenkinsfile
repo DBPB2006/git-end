@@ -14,6 +14,16 @@ pipeline{
                 sh "cat aaa.html"
             }
         }
+        stage('scanning'){
+            steps {
+                script{
+                    def shk= tool 'sonarqube'
+                        withSonarQubeEnv('SonarQube'){
+                            sh "${shk}/bin/sonar-scanner"
+                        }
+                }
+            }
+        }
         stage('end'){
             steps {
                 echo "done"
