@@ -19,7 +19,12 @@ pipeline{
                 script{
                     def shk= tool 'sonarqube'
                         withSonarQubeEnv('SonarQube'){
-                            sh "${shk}/bin/sonar-scanner"
+                            sh sh """
+                 ${shk}/bin/sonar-scanner \
+                   -Dsonar.projectKey=git-trial \
+                   -Dsonar.projectName="git trial" \
+                    -Dsonar.sources=.
+                        """
                         }
                 }
             }
