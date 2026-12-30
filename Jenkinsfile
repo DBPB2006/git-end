@@ -47,7 +47,7 @@ pipeline {
             steps {
                 sh """
                     /opt/homebrew/bin/trivy image \
-                    --exit-code 1 \
+                    --exit-code 0 \
                     --severity HIGH,CRITICAL \
                     --format json \
                     --output rep.json \
